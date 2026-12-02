@@ -1,0 +1,645 @@
+
+/* ==============================
+   AMMAZZA TEMPO
+   Foglio di stile principale
+   ============================== */
+
+
+/* RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* VARIABILI */
+
+:root {
+    --sfondo: #0b1020;
+    --sfondo-card: rgba(22, 30, 55, 0.85);
+
+    --viola: #8b5cf6;
+    --viola-hover: #a78bfa;
+    --azzurro: #38bdf8;
+
+    --testo: #f1f5f9;
+    --testo-secondario: #94a3b8;
+
+    --bordo: rgba(255, 255, 255, 0.08);
+}
+
+
+/* CORPO DELLA PAGINA */
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 25px;
+
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: var(--testo);
+
+    background:
+        radial-gradient(circle at 15% 20%, rgba(139, 92, 246, 0.18), transparent 35%),
+        radial-gradient(circle at 85% 80%, rgba(56, 189, 248, 0.12), transparent 35%),
+        var(--sfondo);
+}
+
+
+/* CONTENITORE PRINCIPALE */
+
+.container {
+    width: 100%;
+    max-width: 650px;
+}
+
+
+/* SCHERMATE */
+
+.schermata {
+    position: relative;
+
+    padding: 65px 50px 35px;
+
+    text-align: center;
+
+    background: var(--sfondo-card);
+
+    border: 1px solid var(--bordo);
+    border-radius: 24px;
+
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.35);
+
+    backdrop-filter: blur(15px);
+
+    animation: comparsa 0.5s ease;
+}
+
+
+/* ANIMAZIONE */
+
+@keyframes comparsa {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* NASCONDERE LE SCHERMATE */
+
+.hidden {
+    display: none !important;
+}
+
+
+/* ICONA */
+
+.icona-gioco {
+    width: 85px;
+    height: 85px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 auto 25px;
+
+    font-size: 38px;
+
+    background: rgba(139, 92, 246, 0.15);
+
+    border: 1px solid rgba(139, 92, 246, 0.25);
+    border-radius: 22px;
+}
+
+
+/* ETICHETTA */
+
+.etichetta {
+    display: inline-block;
+
+    margin-bottom: 20px;
+
+    color: var(--azzurro);
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+
+/* TITOLI */
+
+h1 {
+    margin-bottom: 18px;
+
+    font-size: 36px;
+    font-weight: 750;
+    line-height: 1.25;
+
+    letter-spacing: -1px;
+}
+
+h1 span {
+    color: var(--viola-hover);
+}
+
+
+/* DESCRIZIONE */
+
+.descrizione {
+    max-width: 430px;
+
+    margin: 0 auto 35px;
+
+    color: var(--testo-secondario);
+
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+
+/* CONTENITORE PULSANTI */
+
+.bottoni-scelta {
+    display: flex;
+    flex-direction: column;
+
+    gap: 14px;
+
+    max-width: 340px;
+    margin: 0 auto;
+}
+
+
+/* PULSANTI GENERALI */
+
+button {
+    width: 100%;
+    min-height: 52px;
+
+    padding: 14px 22px;
+
+    border: none;
+    border-radius: 12px;
+
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+/* PULSANTE PRINCIPALE */
+
+.btn-primary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    color: white;
+
+    background: linear-gradient(135deg, #7c3aed, #6366f1);
+
+    box-shadow: 0 8px 25px rgba(124, 58, 237, 0.25);
+}
+
+.btn-primary span {
+    font-size: 20px;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+
+    background: linear-gradient(135deg, #8b5cf6, #818cf8);
+
+    box-shadow: 0 12px 30px rgba(124, 58, 237, 0.4);
+}
+
+.btn-primary:active {
+    transform: scale(0.98);
+}
+
+
+/* PULSANTE SECONDARIO */
+
+.btn-secondary {
+    color: var(--testo-secondario);
+
+    background: rgba(255, 255, 255, 0.04);
+
+    border: 1px solid var(--bordo);
+}
+
+.btn-secondary:hover {
+    color: white;
+
+    background: rgba(255, 255, 255, 0.09);
+
+    transform: translateY(-2px);
+}
+
+
+/* FORM */
+
+form {
+    display: flex;
+    flex-direction: column;
+
+    gap: 15px;
+
+    max-width: 340px;
+    margin: 0 auto;
+}
+
+
+/* CAMPO INPUT */
+
+input {
+    width: 100%;
+    height: 54px;
+
+    padding: 0 18px;
+
+    color: white;
+
+    font-family: inherit;
+    font-size: 15px;
+
+    background: rgba(255, 255, 255, 0.05);
+
+    border: 1px solid var(--bordo);
+    border-radius: 12px;
+
+    outline: none;
+
+    transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+input::placeholder {
+    color: #64748b;
+}
+
+input:focus {
+    border-color: var(--viola);
+
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
+}
+
+
+/* FOOTER */
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+
+    margin-top: 55px;
+    padding-top: 20px;
+
+    border-top: 1px solid var(--bordo);
+
+    color: #64748b;
+
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+}
+
+
+/* RESPONSIVE - TABLET E SMARTPHONE */
+
+@media screen and (max-width: 600px) {
+
+    body {
+        padding: 18px;
+    }
+
+    .schermata {
+        padding: 45px 24px 25px;
+
+        border-radius: 20px;
+    }
+
+    h1 {
+        font-size: 29px;
+    }
+
+    .descrizione {
+        font-size: 14px;
+    }
+
+    .icona-gioco {
+        width: 72px;
+        height: 72px;
+
+        font-size: 32px;
+    }
+
+    .footer {
+        margin-top: 40px;
+
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+}
+
+
+/* SCHERMI MOLTO PICCOLI */
+
+@media screen and (max-width: 360px) {
+
+    .schermata {
+        padding: 35px 18px 22px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    .etichetta {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .footer {
+        font-size: 8px;
+    }
+
+}
+
+
+/* ACCESSIBILITÀ: RIDUZIONE ANIMAZIONI */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
+
+.messaggio-benvenuto {
+    margin-top: 20px;
+    color: var(--azzurro);
+    font-weight: 600;
+    animation: comparsa 0.4s ease;
+}
+
+
+/* ==============================
+   SCHERMATA GIOCHI
+   ============================== */
+
+.lista-giochi {
+    width: 100%;
+    max-width: 430px;
+    margin: 0 auto;
+}
+
+.card-gioco {
+    padding: 22px;
+
+    text-align: left;
+
+    background: rgba(255, 255, 255, 0.04);
+
+    border: 1px solid var(--bordo);
+    border-radius: 18px;
+
+    transition: transform 0.2s ease, border 0.2s ease;
+}
+
+.card-gioco:hover {
+    transform: translateY(-4px);
+    border-color: rgba(139, 92, 246, 0.5);
+}
+
+.anteprima-gioco {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 18px;
+
+    padding: 22px;
+    margin-bottom: 20px;
+
+    font-size: 32px;
+
+    background: rgba(139, 92, 246, 0.08);
+    border-radius: 14px;
+}
+
+.info-gioco h2 {
+    margin-bottom: 9px;
+    font-size: 21px;
+}
+
+.info-gioco p {
+    margin-bottom: 15px;
+
+    color: var(--testo-secondario);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.difficolta {
+    display: inline-block;
+
+    margin-bottom: 20px;
+
+    color: var(--azzurro);
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.card-gioco button {
+    margin-top: 5px;
+}
+
+
+/* ==============================
+   STATISTICHE DEL GIOCO
+   ============================== */
+
+.statistiche-gioco {
+    display: flex;
+    justify-content: center;
+
+    gap: 15px;
+
+    margin: 25px 0;
+}
+
+.statistica {
+    flex: 1;
+    max-width: 160px;
+
+    padding: 16px 10px;
+
+    background: rgba(255, 255, 255, 0.05);
+
+    border: 1px solid var(--bordo);
+    border-radius: 14px;
+}
+
+.statistica span {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: var(--testo-secondario);
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.statistica strong {
+    color: var(--viola-hover);
+    font-size: 28px;
+}
+
+
+/* ==============================
+   GRIGLIA DEI COLORI
+   ============================== */
+
+.griglia-colori {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+
+    width: 100%;
+    max-width: 380px;
+
+    margin: 25px auto;
+}
+
+.colore {
+    aspect-ratio: 1 / 1;
+
+    padding: 0;
+
+    border: 3px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+
+    opacity: 0.75;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.15s ease,
+        opacity 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+.colore:disabled {
+    cursor: not-allowed;
+}
+
+.colore:not(:disabled):hover {
+    transform: scale(1.05);
+    opacity: 1;
+}
+
+.colore.acceso {
+    opacity: 1;
+
+    transform: scale(1.08);
+
+    border-color: white;
+
+    box-shadow: 0 0 25px rgba(255, 255, 255, 0.55);
+
+    filter: brightness(1.4);
+}
+
+
+/* ==============================
+   PULSANTI DEL GIOCO
+   ============================== */
+
+#btn-inizia-partita,
+#btn-riprova {
+    max-width: 340px;
+    margin: 0 auto 12px;
+}
+
+#btn-torna-giochi {
+    max-width: 340px;
+    margin: 0 auto;
+}
+
+#schermata-sequenza .descrizione {
+    min-height: 48px;
+    margin-bottom: 15px;
+}
+
+
+/* MESSAGGIO DI BENVENUTO */
+
+.messaggio-benvenuto {
+    margin-top: 20px;
+    margin-bottom: 20px;
+
+    color: var(--azzurro);
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+
+/* RESPONSIVE */
+
+@media screen and (max-width: 600px) {
+
+    .card-gioco {
+        padding: 17px;
+    }
+
+    .anteprima-gioco {
+        font-size: 27px;
+        gap: 12px;
+    }
+
+    .griglia-colori {
+        gap: 9px;
+        max-width: 320px;
+    }
+
+    .colore {
+        border-radius: 12px;
+    }
+
+    .statistiche-gioco {
+        gap: 10px;
+    }
+
+}
+
